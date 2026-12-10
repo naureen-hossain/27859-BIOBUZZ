@@ -17,7 +17,6 @@ public class Main extends LinearOpMode {
     public DcMotorEx flywheel;
     public Servo turret;
 
-    private static final double FLYWHEEL_SPEED = 625;
     private static final double TRIGGER_THRESHOLD = 0.1;
 
     private static final double TURRET_SPEED = 1;
@@ -59,7 +58,7 @@ public class Main extends LinearOpMode {
         backRight.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        flywheel.setVelocityPIDFCoefficients(22.0, 0.0, 0.0, 11.7);
+        flywheel.setVelocityPIDFCoefficients(50.0, 0.0, 0.0, 13);
         flywheel.setVelocity(0);
 
         innerControl.resetControls();
@@ -92,11 +91,9 @@ public class Main extends LinearOpMode {
                 innerControl.controlBalls(intake, gamepad1);
                 innerControl.controlBuffer(buffer, gamepad1);
 
-                if (gamepad1.left_trigger > TRIGGER_THRESHOLD) {
-                    flywheel.setVelocity(0);
-                } else {
-                    flywheel.setVelocity(FLYWHEEL_SPEED);
-                }
+                flywheel.setVelocity(
+                        gamepad1.left_trigger > TRIGGER_THRESHOLD ? 0 : 1400
+                );
 
                 double currentTime = getRuntime();
                 double deltaTime = Math.max(
@@ -123,8 +120,10 @@ public class Main extends LinearOpMode {
                                 ? "OFF"
                                 : "ON"
                 );
+
                 telemetry.addData("Flywheel Actual", flywheel.getVelocity());
                 telemetry.addData("Buffer Power", buffer.getPower());
+
                 telemetry.addData(
                         "Buffer Direction",
                         buffer.getPower() == 0
@@ -133,6 +132,7 @@ public class Main extends LinearOpMode {
                                 ? "Reversed"
                                 : "Forward"
                 );
+
                 telemetry.addData("Turret Position", turretPosition);
                 telemetry.update();
             }

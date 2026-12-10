@@ -1,28 +1,17 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
 public class innerControl {
-    private static double targetSpeed = 625;
-    private static double idleSpeed = 625;
-    private static double bufferSpeed = 0.5;
+
+    private static final double BUFFER_POWER = 0.6;
 
     private static boolean previousR1 = false;
     private static boolean previousB = false;
+
     private static double intakePower = 0;
     private static double bufferPower = 0;
-
-    public static void controlFlywheel(DcMotorEx flywheel, Gamepad gamepad) {
-        if (gamepad.right_trigger > 0.1) {
-            flywheel.setVelocity(targetSpeed);
-        } else if (gamepad.left_trigger > 0.1) {
-            flywheel.setVelocity(0);
-        } else {
-            flywheel.setVelocity(idleSpeed);
-        }
-    }
 
     public static void controlBalls(DcMotor intake, Gamepad gamepad) {
         if (gamepad.right_bumper && !previousR1) {
@@ -39,7 +28,7 @@ public class innerControl {
 
     public static void controlBuffer(DcMotor buffer, Gamepad gamepad) {
         if (gamepad.b && !previousB) {
-            bufferPower = (bufferPower == 0) ? -bufferSpeed : -bufferPower;
+            bufferPower = (bufferPower == 0) ? -BUFFER_POWER : -bufferPower;
         }
 
         if (gamepad.x) {

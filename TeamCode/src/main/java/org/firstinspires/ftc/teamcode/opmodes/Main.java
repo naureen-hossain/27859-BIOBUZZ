@@ -58,7 +58,7 @@ public class Main extends LinearOpMode {
         backRight.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        flywheel.setVelocityPIDFCoefficients(50.0, 0.0, 0.0, 13);
+        flywheel.setVelocityPIDFCoefficients(49.0, 0.0, 0.0, 13);
         flywheel.setVelocity(0);
 
         innerControl.resetControls();
@@ -92,7 +92,7 @@ public class Main extends LinearOpMode {
                 innerControl.controlBuffer(buffer, gamepad1);
 
                 flywheel.setVelocity(
-                        gamepad1.left_trigger > TRIGGER_THRESHOLD ? 0 : 1400
+                        gamepad1.left_trigger > TRIGGER_THRESHOLD ? 0 : 1450
                 );
 
                 double currentTime = getRuntime();

@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 
 public class innerControl {
 
-    private static final double BUFFER_POWER = 0.6;
+    private static final double BUFFER_POWER = 1;
 
     private static boolean previousR1 = false;
     private static boolean previousB = false;
